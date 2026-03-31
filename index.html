@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart Dot — Curated Reads & Sharp Takes</title>
+<meta name="description" content="A blog for curious minds. Long reads, sharp opinions, and things worth your time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0e0d;
+    --paper: #f5f2eb;
+    --cream: #ede9df;
+    --accent: #c8432a;
+    --muted: #7a776f;
+    --rule: #d4cfc4;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  header {
+    border-bottom: 1px solid var(--rule);
+    padding: 0 clamp(20px, 5vw, 80px);
+    position: sticky;
+    top: 0;
+    background: var(--paper);
+    z-index: 100;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1280px;
+    margin: 0 auto;
+    height: 64px;
+  }
+
+  .logo {
+    font-family: var(--serif);
+    font-weight: 900;
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--accent); }
+
+  nav { display: flex; gap: 32px; align-items: center; }
+
+  nav a {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--ink); }
+
+  .nav-cta {
+    background: var(--ink) !important;
+    color: var(--paper) !important;
+    padding: 9px 20px;
+    border-radius: 2px;
+    transition: background 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--accent) !important; }
+
+  .masthead {
+    border-bottom: 3px double var(--rule);
+    padding: 16px clamp(20px, 5vw, 80px);
+    text-align: center;
+  }
+
+  .date-line {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .hero {
+    padding: clamp(40px, 8vw, 100px) clamp(20px, 5vw, 80px);
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .hero-kicker {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+  }
+
+  .hero-title em { font-style: italic; color: var(--accent); }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--muted);
+    margin-bottom: 36px;
+    line-height: 1.75;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--paper);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border-radius: 2px;
+    transition: background 0.25s, transform 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--ink); transform: translateY(-1px); }
+
+  .hero-visual {
+    position: relative;
+    height: 420px;
+    background: var(--cream);
+    border-radius: 2px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px;
+  }
+
+  .hero-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 28px, var(--rule) 28px, var(--rule) 29px);
+    opacity: 0.4;
+  }
+
+  .hero-pullquote {
+    position: relative;
+    font-family: var(--serif);
+    font-size: clamp(1.2rem, 2.2vw, 1.8rem);
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--ink);
+    border-left: 3px solid var(--accent);
+    padding-left: 28px;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 40px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .featured {
+    padding: clamp(40px, 6vw, 80px) clamp(20px, 5vw, 80px);
+    max-width: 1280px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .featured-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+
+  .card {
+    background: var(--paper);
+    padding: 32px;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: background 0.2s;
+  }
+
+  .card:hover { background: var(--cream); }
+  .card--lead { grid-row: span 2; padding: 44px; }
+
+  .card-tag {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .card-title {
+    font-family: var(--serif);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+
+  .card--lead .card-title { font-size: clamp(1.5rem, 2.5vw, 2.1rem); }
+  .card .card-title { font-size: 1.05rem; }
+
+  .card-excerpt {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 20px;
+  }
+
+  .card-meta {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+  }
+
+  .read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--accent);
+    margin-top: 16px;
+    text-decoration: none;
+  }
+
+  .read-more::after { content: '→'; transition: transform 0.2s; }
+  .card:hover .read-more::after { transform: translateX(4px); }
+
+  .columns {
+    padding: clamp(40px, 6vw, 80px) clamp(20px, 5vw, 80px);
+    max-width: 1280px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .col-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+  }
+
+  .col-num {
+    font-family: var(--serif);
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--rule);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .col-title {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .col-text { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+  .newsletter {
+    background: var(--ink);
+    color: var(--paper);
+    padding: clamp(50px, 8vw, 100px) clamp(20px, 5vw, 80px);
+    text-align: center;
+  }
+
+  .newsletter-inner { max-width: 540px; margin: 0 auto; }
+
+  .newsletter-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  .newsletter-title {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+
+  .newsletter-sub {
+    font-size: 0.95rem;
+    color: #a09c94;
+    margin-bottom: 36px;
+    line-height: 1.7;
+  }
+
+  .newsletter-form { display: flex; max-width: 420px; margin: 0 auto; }
+
+  .newsletter-form input {
+    flex: 1;
+    padding: 13px 18px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-right: none;
+    color: var(--paper);
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    outline: none;
+    border-radius: 2px 0 0 2px;
+  }
+
+  .newsletter-form input::placeholder { color: #5a5750; }
+
+  .newsletter-form button {
+    background: var(--accent);
+    border: none;
+    color: white;
+    padding: 13px 22px;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 0 2px 2px 0;
+    transition: background 0.2s;
+  }
+
+  .newsletter-form button:hover { background: #a8341c; }
+
+  .topics {
+    padding: clamp(40px, 6vw, 80px) clamp(20px, 5vw, 80px);
+    max-width: 1280px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .topics-list { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .topic-tag {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--rule);
+    padding: 8px 18px;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .topic-tag:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  footer {
+    padding: 36px clamp(20px, 5vw, 80px);
+    border-top: 3px double var(--rule);
+  }
+
+  .footer-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo { font-family: var(--serif); font-weight: 700; font-size: 1rem; }
+  .footer-copy { font-family: var(--mono); font-size: 0.68rem; color: var(--muted); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-kicker  { animation: fadeUp 0.55s ease both; }
+  .hero-title   { animation: fadeUp 0.55s 0.1s ease both; }
+  .hero-desc    { animation: fadeUp 0.55s 0.18s ease both; }
+  .btn-primary  { animation: fadeUp 0.55s 0.26s ease both; }
+  .hero-visual  { animation: fadeUp 0.65s 0.12s ease both; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-visual { height: 240px; }
+    .featured-grid { grid-template-columns: 1fr; }
+    .card--lead { grid-row: span 1; }
+    .col-grid { grid-template-columns: 1fr; gap: 28px; }
+    nav a:not(.nav-cta) { display: none; }
+    .footer-inner { flex-direction: column; gap: 10px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">Cart<span>.</span>Dot</a>
+    <nav>
+      <a href="#">Essays</a>
+      <a href="#">Culture</a>
+      <a href="#">Tech</a>
+      <a href="#">Archive</a>
+      <a class="nav-cta" href="https://cart-dot.github.io/cheapcart/index.html#home">Shop</a>
+    </nav>
+  </div>
+</header>
+
+<div class="masthead">
+  <div class="date-line">Est. 2024 &nbsp;·&nbsp; Independent Publishing &nbsp;·&nbsp; Written for Readers, Not Algorithms</div>
+</div>
+
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-kicker">Featured Essay</div>
+    <h1 class="hero-title">Reading in the Age of <em>Infinite</em> Noise</h1>
+    <p class="hero-desc">We've never had more words available to us — and never felt more starved for something worth reading. Here's why depth is making a quiet comeback.</p>
+    <a class="btn-primary" href="https://cart-dot.github.io/cheapcart/index.html#home">Browse the Collection →</a>
+  </div>
+  <div class="hero-visual">
+    <blockquote class="hero-pullquote">"The scarcest resource isn't information anymore. It's the will to sit with an idea long enough to understand it."</blockquote>
+  </div>
+</section>
+
+<section class="featured">
+  <div class="section-label">Latest</div>
+  <div class="featured-grid">
+
+    <a class="card card--lead" href="https://cart-dot.github.io/cheapcart/index.html#home">
+      <span class="card-tag">Long Read</span>
+      <h2 class="card-title">The Slow Death of the Interesting Homepage</h2>
+      <p class="card-excerpt">Every corner of the web is starting to look the same. Sans-serif fonts, hero sections, a CTA above the fold. We traded personality for conversion rates — and we're only now realizing what we lost.</p>
+      <div class="card-meta">June 2025 &nbsp;·&nbsp; 8 min read</div>
+      <span class="read-more">Read More</span>
+    </a>
+
+    <a class="card" href="https://cart-dot.github.io/cheapcart/index.html#home">
+      <span class="card-tag">Culture</span>
+      <h2 class="card-title">Why Boredom Is the Last Luxury</h2>
+      <p class="card-excerpt">Doing nothing has become a radical act. The economics of attention have made idle time feel like waste — and that's a problem worth sitting with.</p>
+      <div class="card-meta">May 2025 &nbsp;·&nbsp; 5 min read</div>
+      <span class="read-more">Read More</span>
+    </a>
+
+    <a class="card" href="https://cart-dot.github.io/cheapcart/index.html#home">
+      <span class="card-tag">Technology</span>
+      <h2 class="card-title">Open Source Used to Mean Something Different</h2>
+      <p class="card-excerpt">The philosophy behind free software was never just about the code. Somewhere along the way, the mission got complicated.</p>
+      <div class="card-meta">April 2025 &nbsp;·&nbsp; 6 min read</div>
+      <span class="read-more">Read More</span>
+    </a>
+
+  </div>
+</section>
+
+<section class="columns">
+  <div class="section-label">Why Read Here</div>
+  <div class="col-grid">
+    <div>
+      <div class="col-num">01</div>
+      <h3 class="col-title">No Filler, No Padding</h3>
+      <p class="col-text">Every piece earns its length. We don't stretch 400-word ideas into 2,000-word posts to hit some imaginary SEO target.</p>
+    </div>
+    <div>
+      <div class="col-num">02</div>
+      <h3 class="col-title">Written by Humans</h3>
+      <p class="col-text">Every word comes from a real perspective, shaped by genuine curiosity — not a content calendar or an engagement metric.</p>
+    </div>
+    <div>
+      <div class="col-num">03</div>
+      <h3 class="col-title">No Ads, Ever</h3>
+      <p class="col-text">This site is reader-supported. No sponsored posts, no affiliate traps, no popups begging you to subscribe to twelve things.</p>
+    </div>
+  </div>
+</section>
+
+<section class="topics">
+  <div class="section-label">Browse by Topic</div>
+  <div class="topics-list">
+    <a class="topic-tag" href="https://cart-dot.github.io/cheapcart/index.html#home">Essays</a>
+    <a class="topic-tag" href="https://cart-dot.github.io/cheapcart/index.html#home">Culture</a>
+    <a class="topic-tag" href="https://cart-dot.github.io/cheapcart/index.html#home">Technology</a>
+    <a class="topic-tag" href="https://cart-dot.github.io/cheapcart/index.html#home">Design</a>
+    <a class="topic-tag" href="https://cart-dot.github.io/cheapcart/index.html#home">Books</a>
+    <a class="topic-tag" href="https://cart-dot.github.io/cheapcart/index.html#home">Philosophy</a>
+    <a class="topic-tag" href="https://cart-dot.github.io/cheapcart/index.html#home">Society</a>
+    <a class="topic-tag" href="https://cart-dot.github.io/cheapcart/index.html#home">Media</a>
+    <a class="topic-tag" href="https://cart-dot.github.io/cheapcart/index.html#home">History</a>
+    <a class="topic-tag" href="https://cart-dot.github.io/cheapcart/index.html#home">Economics</a>
+    <a class="topic-tag" href="https://cart-dot.github.io/cheapcart/index.html#home">Archive</a>
+  </div>
+</section>
+
+<section class="newsletter">
+  <div class="newsletter-inner">
+    <div class="newsletter-eyebrow">The Weekly Dispatch</div>
+    <h2 class="newsletter-title">Words worth your inbox.</h2>
+    <p class="newsletter-sub">One email a week. New essays, recommended reads, and the occasional unpopular opinion. No noise.</p>
+    <div class="newsletter-form">
+      <input type="email" placeholder="your@email.com">
+      <button onclick="window.location.href='https://cart-dot.github.io/cheapcart/index.html#home'">Subscribe</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Cart<span style="color:var(--accent)">.</span>Dot</div>
+    <div class="footer-copy">© 2026 Cart Dot &nbsp;·&nbsp; Independent &nbsp;·&nbsp; All rights reserved</div>
+  </div>
+</footer>
+
+</body>
+</html>
